@@ -3052,8 +3052,6 @@
         <div class="info-row"><span>预计开盘时间</span><strong>2025年10月</strong></div>
         <div class="info-row"><span>开盘栋数</span><strong>2</strong></div>
         <div class="info-row"><span>开盘楼栋</span><strong>2栋、3栋</strong></div>
-        <div class="info-row"><span>装修</span><strong>清水</strong></div>
-        <div class="info-row"><span>预计开盘时间</span><strong>2027年07月</strong></div>
       </div>
     </section>
 
@@ -3496,8 +3494,12 @@
       });
       document.querySelectorAll("#basic .info-row").forEach((row) => {
         const label = row.querySelector("span")?.textContent.trim();
+        if (["开盘栋数", "开盘楼栋"].includes(label)) {
+          row.remove();
+          return;
+        }
         const value = row.querySelector("strong");
-        if (value && ["参考单价", "开盘栋数", "开盘楼栋"].includes(label)) {
+        if (value && label === "参考单价") {
           value.textContent = "-";
         }
       });
