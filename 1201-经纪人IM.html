@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>经纪人 IM · 独立演示</title>
+<style>
+:root{--brand:#fd5d00;--orange:#ff8f2e;--red:#e93340;--ink:#303133;--muted:#909399;--line:#e4e7ed;--bg:#f3f4f6;--white:#fff;--green:#278454;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);font-size:14px}
+*{box-sizing:border-box}body{margin:0;background:#eceef1}button,input,a{-webkit-tap-highlight-color:transparent}button,input{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffa567;outline-offset:3px}button{border:0}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}[hidden]{display:none!important}
+/* Prototype controls remain outside the product viewport. */
+.demo-bar{max-width:960px;margin:22px auto 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px}.demo-brand{font-weight:700;display:flex;align-items:center;gap:9px}.demo-brand:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand)}.demo-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.demo-nav a,.demo-nav button{padding:8px 12px;border-radius:7px;background:transparent;color:#747981;font-size:12px}.demo-nav a[aria-current="page"]{background:white;color:var(--ink);box-shadow:0 2px 8px #24304208}.demo-nav button{color:var(--brand)}
+.phone{width:100%;max-width:390px;height:812px;max-height:calc(100dvh - 105px);min-height:530px;margin:0 auto 22px;background:var(--white);border-radius:26px;overflow:hidden;box-shadow:0 16px 60px #25324713;display:flex;flex-direction:column;position:relative}.system-bar{height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 23px;font-size:13px;font-weight:600}.system-icons{display:flex;gap:5px;align-items:center}.system-icons svg{width:17px;height:17px}.nav{height:50px;flex-shrink:0;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center;padding:0 15px}.nav h1{font-size:17px;margin:0;font-weight:600}.nav-side{width:79px;display:flex;align-items:center;gap:12px}.nav-side.end{justify-content:flex-end}.icon-button{width:30px;height:34px;display:inline-flex;align-items:center;justify-content:center;background:transparent;position:relative}.count{background:var(--red);color:white;border-radius:12px;min-width:15px;height:15px;font-size:10px;display:flex;align-items:center;justify-content:center;position:absolute;right:-1px;top:0}.capsule{border:1px solid #eceef1;border-radius:30px;padding:3px 10px;display:flex;gap:8px;align-items:center}.capsule svg{width:18px;height:18px}.capsule i{height:15px;border-left:1px solid var(--line)}
+.landing{overflow-y:auto;flex:1;padding:30px 23px;background:linear-gradient(160deg,#fff5ec 0,#fff 48%)}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:700;color:var(--brand)}.landing h2{font-size:29px;line-height:1.4;margin:13px 0 10px;letter-spacing:-1px}.landing-intro{color:#84858a;line-height:1.9;font-size:13px;margin:0 0 27px}.entry{display:flex;align-items:center;gap:14px;background:white;border:1px solid #eee9e4;border-radius:16px;padding:20px 17px;margin-bottom:12px;box-shadow:0 6px 18px #5e342606}.entry-icon{height:46px;width:46px;display:grid;place-items:center;border-radius:14px;background:#fff0e5;color:var(--brand)}.entry.user .entry-icon{background:#eef4ff;color:#557fbd}.entry strong{display:block;font-size:16px;margin-bottom:6px}.entry small{font-size:12px;color:var(--muted)}.entry>svg{margin-left:auto;color:#b2b5bc;width:18px}.walkthrough{margin-top:25px;border-top:1px solid #eeece9;padding-top:22px}.walkthrough h3{font-size:13px;margin:0 0 16px}.steps{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#7d8086}.steps span{display:flex;flex-direction:column;align-items:center;gap:7px}.steps b{border:1px solid #f1d9ca;border-radius:50%;height:23px;width:23px;display:grid;place-items:center;color:var(--brand);font-size:11px}.steps i{color:#c6c8ce;font-style:normal}.prototype-note{font-size:11px;color:#9a9da3;line-height:1.8;margin-top:25px}.home-indicator{height:18px;flex-shrink:0;background:white;display:grid;place-items:center}.home-indicator:after{content:"";width:125px;height:4px;border-radius:5px;background:#222}
+/* Conversation */
+.chat{display:flex;flex-direction:column;min-height:0;flex:1}.contact{padding:16px;display:flex;align-items:center;gap:11px;flex-shrink:0;background:white}.avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff830c,#ffb064);color:white;font-size:21px;flex-shrink:0}.avatar.soft{background:#fff0e7;color:var(--brand);font-size:18px}.avatar.agent{background:linear-gradient(135deg,#819ab8,#536d8d)}.contact-name{font-size:15px;font-weight:600}.contact-meta{font-size:10px;color:#a0a3a9;margin-top:4px}.contact-info{flex:1;min-width:0}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:8px;min-height:38px;padding:0 15px;font-weight:600;font-size:13px;background:var(--brand);color:white;white-space:nowrap}.btn.red{background:var(--red)}.btn.light{background:#f5f6f8;border:1px solid #dfe3eb;color:#888e98;font-weight:400}.btn.outline{background:white;color:#737983;border:1px solid #dfe3eb}.btn:disabled{background:#f5f6f8;color:#a4a9b2;border:1px solid #e0e4eb}.btn svg{width:16px;height:16px}.timeline{background:var(--bg);padding:15px 16px 24px;overflow-y:auto;flex:1;min-height:0;scroll-behavior:smooth}.time-label{text-align:center;margin:0 0 19px}.time-label span{font-size:11px;background:#e5e6e9;color:#a0a4ab;border-radius:15px;display:inline-block;padding:4px 10px}.message{display:flex;gap:10px;margin-bottom:20px;align-items:flex-start}.message .avatar{width:40px;height:40px;font-size:18px;margin-top:23px;box-shadow:0 2px 8px #28334208}.message-main{max-width:calc(100% - 58px);min-width:0}.request-message .message-main{width:calc(100% - 58px)}.sender{font-size:11px;line-height:16px;color:#9298a1;margin:0 2px 7px}.message.mine .sender{text-align:right}.bubble{background:white;border-radius:4px 17px 17px 17px;padding:13px 14px;font-size:14px;line-height:1.65;box-shadow:0 8px 20px #17212f03;overflow-wrap:anywhere;white-space:pre-wrap}.message.mine{flex-direction:row-reverse;justify-content:flex-start}.message.mine .bubble{background:#fff0e4;border-radius:17px 4px 17px 17px}.message.mine .avatar{order:0}.request-message .request-card{border-radius:4px 17px 17px 17px}.request-message.mine .request-card{border-radius:17px 4px 17px 17px;border:1px solid #ffe4d0}.request-card{background:white;border-radius:15px;padding:18px 16px;box-shadow:0 8px 24px #222b3905}.request-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin:0 0 11px}.request-title svg{color:var(--brand);width:19px;height:19px}.request-copy{font-size:11px;color:#999da3;line-height:1.8;margin:0 0 15px}.request-foot{font-size:10px;color:#a2a4aa;line-height:1.7;margin:11px 0 0}.request-actions{display:flex;gap:9px}.request-actions .btn{flex:1}.result{font-size:12px;color:var(--green);margin:0 0 12px;display:flex;align-items:center;gap:6px}.result svg{width:16px;height:16px}.result.rejected{color:#909399}.system-message{text-align:center;font-size:11px;color:#999da3;margin:18px 0;line-height:1.8}.notice-banner{border:0;background:#fff6ec;width:100%;text-align:left;padding:12px 16px;display:flex;align-items:center;gap:10px;color:#a66532;flex-shrink:0;font-size:11px}.notice-banner strong{display:block;color:#8e4d1d;font-size:12px;margin-bottom:3px}.notice-banner>svg{width:19px}.notice-banner .chevron{margin-left:auto;width:15px}
+.composer{background:white;padding:12px 12px 0;border-radius:18px 18px 0 0;flex-shrink:0;box-shadow:0 -8px 24px #17212f05}.quick-toggle{background:white;border:1px solid var(--line);color:#797c84;padding:6px 12px;border-radius:20px;font-size:12px;margin-bottom:11px}.quick-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.quick-list button{font-size:11px;padding:7px 10px;background:#fff3e9;border-radius:8px;color:#a45b27}.compose-row{display:flex;gap:8px;align-items:center}.compose-row input{border:1px solid #dfe3eb;border-radius:24px;background:#f7f8fa;min-width:0;flex:1;height:42px;padding:0 13px;color:var(--ink);font-size:13px}.compose-row input::placeholder{color:#a0a2a7}.compose-row .btn{border-radius:23px;background:linear-gradient(120deg,#ff5900,#ff9128);height:42px;padding:0 17px}.compose-row .btn:disabled{background:#f1f2f4;color:#adb1b7}.more-button{height:38px;width:38px;border:1px solid #dfe3eb;border-radius:50%;background:white;color:#7b8089;display:grid;place-items:center}
+/* User notifications */
+.notifications{flex:1;background:var(--bg);padding:20px 16px;overflow-y:auto}.section-caption{font-size:12px;color:#9398a1;margin:0 0 15px}.notification-card{padding:17px;background:white;border-radius:14px;margin-bottom:13px}.notification-head{display:flex;align-items:center;gap:10px;margin-bottom:16px}.notification-head strong{font-size:14px}.notification-head small{display:block;color:#9b9fa7;font-size:10px;margin-top:4px}.notification-card h2{font-size:15px;margin:0 0 9px}.notification-card p{font-size:12px;line-height:1.8;color:#9398a1;margin:0 0 16px}.notification-link{display:block;text-align:center;font-size:12px;color:var(--brand);margin-top:15px}.empty{text-align:center;padding:80px 20px;color:#a1a6ae;font-size:12px;line-height:1.9}.empty svg{height:42px;width:42px;color:#c5c9d0;margin-bottom:15px}.empty strong{display:block;color:#636b76;font-size:15px;margin-bottom:7px}
+dialog{border:0;border-radius:20px;padding:26px 23px;max-width:calc(100% - 40px);width:330px;box-shadow:0 20px 80px #0002;color:var(--ink)}dialog::backdrop{background:#1c23345c}dialog h2{font-size:18px;margin:0 0 12px}dialog p{font-size:13px;line-height:1.8;color:#909399;margin:0 0 21px}dialog .request-actions{margin-top:15px}.call-art{width:66px;height:66px;margin:3px auto 18px;background:#fff0e5;border-radius:50%;color:var(--brand);display:grid;place-items:center}.call-art svg{width:29px;height:29px}.call-dialog{text-align:center}.call-dialog .btn{width:100%}.toast{position:fixed;bottom:150px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 48px);background:#303133ed;color:white;border-radius:9px;padding:11px 18px;font-size:12px;z-index:10;text-align:center;pointer-events:none}.storage-warning{font-size:11px;background:#fff5df;color:#9a6516;padding:8px 14px;line-height:1.6}
+@media(max-width:520px){body{background:white}.demo-bar{margin:0;padding:9px 10px;background:#f5f6f8;gap:3px;min-height:45px}.demo-brand{display:none}.demo-nav{width:100%;justify-content:space-between;gap:0}.demo-nav a,.demo-nav button{font-size:11px;padding:7px 8px}.phone{max-width:100%;height:calc(100dvh - 45px);max-height:none;min-height:0;margin:0;border-radius:0;box-shadow:none}.system-bar{height:30px}.home-indicator{height:calc(16px + env(safe-area-inset-bottom))}.contact{padding:14px}.timeline{padding:14px}.request-card{padding:17px 14px}.contact .btn{font-size:12px;padding:0 12px}.landing{padding-top:24px}}@media(prefers-reduced-motion:reduce){.timeline{scroll-behavior:auto}}
+.contact{gap:8px}.contact-name{white-space:nowrap}.contact .btn{padding:0 10px;font-size:11px;flex-shrink:0}
+@media(max-width:359px){.contact{gap:6px;padding:12px}.contact .avatar{width:34px;height:34px;font-size:16px}.contact-name{font-size:12px}.contact-meta{font-size:9px}.contact .btn{padding:0 8px;font-size:10px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v11h-6v-7H9v7H3Z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2a16 16 0 0 0 6 6l2-3 5 2v4c0 2-2 3-4 2C9 19 5 15 3 7c-1-2 0-4 2-4Z"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v6l2 3H3l2-3Z M9 21h6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9H3l1-5a9 9 0 1 1 17-4Z M8 10h8 M8 14h5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+</defs></svg>
+<header class="demo-bar"><div class="demo-brand">经纪人 IM · 独立原型</div><nav class="demo-nav" aria-label="演示视角"><a href="?view=entry" data-view="entry">独立入口</a><a href="?view=broker" data-view="broker">经纪人端</a><a href="?view=user" data-view="user">用户端</a><a href="?view=notifications" data-view="notifications">用户通知 <span id="demoBadge"></span></a><button id="resetDemo" type="button">重置演示</button></nav></header>
+<main class="phone">
+<div class="system-bar" aria-hidden="true"><span>9:41</span><div class="system-icons"><svg viewBox="0 0 20 20"><path d="M3 15v-3m4 3V9m4 6V6m4 9V3" stroke-width="2.5"/></svg><svg viewBox="0 0 20 20"><path d="M2 7q8-7 16 0M5 10q5-5 10 0m-7 3q2-2 4 0"/><circle cx="10" cy="16" r=".5"/></svg><svg viewBox="0 0 24 20"><rect x="1" y="4" width="19" height="12" rx="3"/><path d="M23 8v4 M5 8h11v4H5Z"/></svg></div></div>
+<header class="nav"><div class="nav-side"><a class="icon-button" id="backLink" href="?view=entry" aria-label="返回独立入口"><svg><use href="#i-back"/></svg></a><a class="icon-button" href="?view=entry" aria-label="独立入口"><svg><use href="#i-home"/></svg></a></div><h1 id="pageTitle">经纪人 IM</h1><div class="nav-side end"><a class="icon-button" id="noticeLink" href="?view=notifications" aria-label="用户通知" hidden><svg><use href="#i-bell"/></svg><span class="count" id="noticeCount" hidden>1</span></a><span class="capsule" id="miniCapsule" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1"/></svg><i></i><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span></div></header>
+<div class="storage-warning" id="storageWarning" hidden>浏览器未允许本地保存，当前仅支持本页演示，刷新后会重置。</div>
+<section class="landing" id="entryView"><span class="eyebrow">CONVERSATION / 电话沟通</span><h2>先聊需求，<br>再安心通话。</h2><p class="landing-intro">经纪人发起申请，用户自主决定。<br>每一次电话沟通，都从同意开始。</p><a class="entry" href="?view=broker"><span class="entry-icon"><svg><use href="#i-chat"/></svg></span><span><strong>经纪人端</strong><small>与客户聊天 · 申请电话沟通</small></span><svg><use href="#i-next"/></svg></a><a class="entry user" href="?view=user"><span class="entry-icon"><svg><use href="#i-user"/></svg></span><span><strong>用户端</strong><small>接收申请 · 同意或拒绝</small></span><svg><use href="#i-next"/></svg></a><div class="walkthrough"><h3>电话沟通，三步完成</h3><div class="steps"><span><b>1</b>经纪人申请</span><i>›</i><span><b>2</b>用户同意</span><i>›</i><span><b>3</b>拨打电话</span></div></div><p class="prototype-note">独立演示入口，不关联房产超市其他模块。<br>可用顶部视角切换，或在同一浏览器打开两端页面。数据仅保存在本机；通知与拨号均为原型演示。</p></section>
+<section class="chat" id="chatView" hidden><div class="contact"><div class="avatar soft" id="contactAvatar">满</div><div class="contact-info"><div class="contact-name" id="contactName">成都小满</div><div class="contact-meta" id="contactMeta">购房咨询</div></div><button class="btn red" id="phoneAction">申请电话沟通</button><button class="btn" id="wechatAction" type="button">交换微信</button><span class="contact-meta" id="userContactTag" hidden>经纪人</span></div><button class="notice-banner" id="noticeBanner" hidden><svg><use href="#i-bell"/></svg><span><strong>李晓雨申请与您电话沟通</strong>点击查看申请，由您决定是否同意</span><svg class="chevron"><use href="#i-next"/></svg></button><div class="timeline" id="timeline" role="log" aria-label="聊天记录" aria-live="polite"></div><footer class="composer"><button class="quick-toggle" id="quickToggle" aria-expanded="false" aria-controls="quickList">常用语</button><div class="quick-list" id="quickList" hidden></div><form class="compose-row" id="messageForm"><input id="messageInput" aria-label="消息内容" placeholder="输入想咨询的问题" maxlength="500" autocomplete="off"><button class="btn" type="submit" id="sendButton" disabled>发送</button><button class="more-button" type="button" id="moreButton" aria-label="更多沟通方式"><svg><use href="#i-plus"/></svg></button></form></footer></section>
+<section class="notifications" id="notificationView" hidden></section><div class="home-indicator" aria-hidden="true"></div>
+</main>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="request-actions"><button class="btn outline" id="cancelConfirm">取消</button><button class="btn" id="acceptConfirm">确认</button></div></dialog>
+<dialog class="call-dialog" id="callDialog" aria-labelledby="callTitle"><div class="call-art"><svg><use href="#i-phone"/></svg></div><h2 id="callTitle">正在呼叫成都小满</h2><p>虚拟电话接通中…<br>双方真实号码不会在页面展示。</p><p>原型演示，不会发起真实通话。</p><button class="btn red" id="endCall">结束演示通话</button></dialog>
+<dialog id="moreDialog" aria-labelledby="moreTitle"><h2 id="moreTitle">沟通方式</h2><p id="moreText"></p><button class="btn" id="closeMore">知道了</button></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const key = 'standalone.broker-im.v1';
+  const views = ['entry', 'broker', 'user', 'notifications'];
+  let view = 'entry', memory = null, storageAvailable = true, toastTimer, confirmAction = null;
+  const initial = () => ({version:1, requests:[], messages:[{id:'seed-1',role:'user',text:'你好，周末可以预约看房吗？',at:1},{id:'seed-2',role:'user',text:'想了解一下三居室，可以先聊聊吗？',at:2}]});
+  function read() {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return memory || initial();
+      const value = JSON.parse(raw);
+      if(value.version !== 1 || !Array.isArray(value.requests) || !Array.isArray(value.messages)) throw new Error('invalid data');
+      if(!value.requests.every(r => r && typeof r.id === 'string' && Number.isFinite(r.at) && ['pending','accepted','rejected'].includes(r.status)) || !value.messages.every(m => m && typeof m.text === 'string' && ['user','broker'].includes(m.role) && Number.isFinite(m.at))) throw new Error('invalid data');
+      return value;
+    } catch { storageAvailable = false; $('storageWarning').hidden = false; return memory || initial(); }
+  }
+  let state = read();
+  function save(next) {
+    memory = next; state = next;
+    try { localStorage.setItem(key, JSON.stringify(next)); storageAvailable = true; $('storageWarning').hidden = true; }
+    catch { storageAvailable = false; $('storageWarning').hidden = false; }
+    render();
+  }
+  function latest(data = state) { return data.requests.at(-1); }
+  const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const time = at => new Date(at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});
+  function toast(message) { clearTimeout(toastTimer); $('toast').textContent = message; $('toast').hidden = false; toastTimer = setTimeout(() => $('toast').hidden = true, 2600); }
+  function confirm(title, description, label, action) { $('confirmTitle').textContent=title; $('confirmText').textContent=description; $('acceptConfirm').textContent=label; confirmAction=action; $('confirmDialog').showModal(); }
+  function go(next, push = true) {
+    view = views.includes(next) ? next : 'entry';
+    if (push) {const url = new URL(location.href); url.searchParams.set('view',view); history.pushState({},'',url);}
+    state = storageAvailable ? read() : state;
+    $('quickList').hidden = true; $('quickToggle').setAttribute('aria-expanded','false'); $('messageInput').value='';
+    render(); $('timeline').scrollTop = $('timeline').scrollHeight;
+  }
+  function requestCall() {
+    if(view !== 'broker') return;
+    const data = storageAvailable ? read() : state, current = latest(data);
+    if (current?.status === 'accepted') { $('callDialog').showModal(); return; }
+    if (current?.status === 'pending') {toast('已发送申请，请等待用户处理'); return;}
+    data.requests.push({id:crypto.randomUUID(),at:Date.now(),status:'pending'});
+    save(data); $('timeline').scrollTop=$('timeline').scrollHeight; toast('申请已发送，用户将收到通知');
+  }
+  function respond(id, status) {
+    if(!['user','notifications'].includes(view)) return;
+    const data = storageAvailable ? read() : state;
+    const request = data.requests.find(r => r.id === id);
+    if(!request || request.status !== 'pending' || latest(data).id !== id) { state=data;render();toast('该申请已处理');return; }
+    request.status=status; request.respondedAt=Date.now();save(data);
+    toast(status === 'accepted' ? '已同意，经纪人现在可以拨打电话' : '已拒绝，经纪人无法拨打电话');
+  }
+  function requestCard(r) {
+    const card=document.createElement('article');card.className='request-card';
+    card.innerHTML=`<h2 class="request-title">${icon('phone')}申请电话沟通</h2><p class="request-copy">为保护双方隐私，通话将以虚拟电话服务提供</p>`;
+    const isBroker=view==='broker';
+    if(r.status==='pending') {
+      if(isBroker) card.insertAdjacentHTML('beforeend','<button class="btn light" disabled>等待对方同意</button><p class="request-foot">本次申请同意后，后续无需再次申请</p>');
+      else {
+        card.insertAdjacentHTML('beforeend','<p class="request-copy">李晓雨希望与您电话沟通。同意后，该经纪人可通过虚拟电话联系您，后续无需重复申请。</p>');
+        const actions=document.createElement('div');actions.className='request-actions';
+        for(const [status,label,cls] of [['rejected','拒绝','outline'],['accepted','同意','']]) {const b=document.createElement('button');b.className='btn '+cls;b.textContent=label;b.onclick=()=>respond(r.id,status);actions.append(b);}
+        card.append(actions);card.insertAdjacentHTML('beforeend','<p class="request-foot">拒绝不会影响在线聊天</p>');
+      }
+    } else if(r.status==='accepted') {
+      card.insertAdjacentHTML('beforeend',`<p class="result">${icon('check')}${isBroker?'对方已同意电话沟通':'您已同意电话沟通'}</p>`);
+      if(isBroker) {const b=document.createElement('button');b.className='btn';b.innerHTML=icon('phone')+'拨打电话';b.onclick=requestCall;card.append(b);}
+    } else {
+      card.insertAdjacentHTML('beforeend',`<p class="result rejected">${isBroker?'对方已拒绝本次申请':'您已拒绝本次申请'}</p>`);
+      if(isBroker && latest()?.id===r.id) {const b=document.createElement('button');b.className='btn outline';b.textContent='重新申请';b.onclick=requestCall;card.append(b);}
+    }
+    return card;
+  }
+  function renderTimeline() {
+    const timeline=$('timeline'), stick=timeline.scrollHeight-timeline.scrollTop-timeline.clientHeight<70, previousTop=timeline.scrollTop;
+    timeline.replaceChildren(); const stamp=document.createElement('div');stamp.className='time-label';stamp.innerHTML='<span>刚刚</span>';timeline.append(stamp);
+    const items=[...state.messages.map(m=>({...m,type:'message'})),...state.requests.map(r=>({...r,type:'request'}))].sort((a,b)=>a.at-b.at);
+    for(const item of items) {
+      const role=item.type==='request'?'broker':item.role;
+      const mine=role===view, agent=role==='broker', name=agent?'李晓雨':'成都小满';
+      const row=document.createElement('div');row.className='message'+(mine?' mine':'')+(item.type==='request'?' request-message':'');
+      row.dataset.sender=role;
+      row.innerHTML=`<div class="avatar ${agent?'agent':''}" role="img" aria-label="${name}的头像">${agent?'李':'满'}</div><div class="message-main"><div class="sender">${name}${mine?'（我）':''}</div></div>`;
+      const content=row.querySelector('.message-main');
+      if(item.type==='request') content.append(requestCard(item));
+      else {const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=item.text;content.append(bubble);}
+      timeline.append(row);
+    }
+    timeline.scrollTop=stick?timeline.scrollHeight:previousTop;
+  }
+  function renderNotifications() {
+    const target=$('notificationView');target.replaceChildren();
+    if(!state.requests.length) {target.innerHTML=`<div class="empty">${icon('bell')}<strong>暂无电话沟通申请</strong>经纪人发起申请后，您会在这里收到通知。<br><a href="?view=user" class="notification-link">返回会话</a></div>`;return;}
+    const caption=document.createElement('p');caption.className='section-caption';caption.textContent='电话沟通通知';target.append(caption);
+    for(const r of [...state.requests].reverse()) {
+      const wrapper=document.createElement('article');wrapper.className='notification-card';wrapper.innerHTML=`<div class="notification-head"><div class="avatar agent">李</div><div><strong>李晓雨 · 经纪人</strong><small>电话沟通申请 · ${time(r.at)}</small></div></div>`;
+      const content=requestCard(r);content.className='';wrapper.append(content);
+      const link=document.createElement('a');link.href='?view=user';link.className='notification-link';link.textContent='进入会话 ›';wrapper.append(link);target.append(wrapper);
+    }
+  }
+  function render() {
+    const broker=view==='broker', user=view==='user', chat=broker||user, pending=latest()?.status==='pending';
+    document.querySelectorAll('[data-view]').forEach(a=>{if(a.dataset.view===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    $('entryView').hidden=view!=='entry';$('chatView').hidden=!chat;$('notificationView').hidden=view!=='notifications';
+    $('pageTitle').textContent=view==='entry'?'经纪人 IM':view==='notifications'?'通知':'消息';
+    document.title=(view==='entry'?'独立入口':broker?'经纪人会话':user?'用户会话':'用户通知')+' · 经纪人 IM';
+    $('backLink').href=view==='notifications'?'?view=user':'?view=entry';$('backLink').setAttribute('aria-label',view==='notifications'?'返回用户会话':'返回独立入口');
+    $('noticeLink').hidden=!user;$('miniCapsule').hidden=user;$('noticeCount').hidden=!pending;$('demoBadge').textContent=pending?'· 1':'';
+    $('noticeBanner').hidden=!(user&&pending);$('phoneAction').hidden=!broker;$('wechatAction').hidden=!broker;$('userContactTag').hidden=!user;
+    $('contactAvatar').className=broker?'avatar soft':'avatar agent';$('contactAvatar').textContent=broker?'满':'李';$('contactName').textContent=broker?'成都小满':'李晓雨';$('contactMeta').textContent=broker?'购房咨询':'安家置业 · 为您提供购房咨询';
+    $('phoneAction').textContent=latest()?.status==='accepted'?'拨打电话':pending?'等待对方同意':'申请电话沟通';$('phoneAction').disabled=pending;
+    $('messageInput').placeholder=broker?'输入想回复的消息':'输入想咨询的问题';$('sendButton').disabled=!$('messageInput').value.trim();
+    if(chat)renderTimeline();if(view==='notifications')renderNotifications();
+    const quick=broker?['您好，很高兴为您服务。','您周末什么时间方便看房？','方便电话沟通一下您的需求吗？']:['你好，周末可以预约看房吗？','想了解一下三居室。','暂时不方便接听，在线聊吧。'];
+    $('quickList').replaceChildren();quick.forEach(text=>{const b=document.createElement('button');b.textContent=text;b.onclick=()=>{$('messageInput').value=text;$('sendButton').disabled=false;$('messageInput').focus();};$('quickList').append(b);});
+  }
+  document.addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;const url=new URL(a.href);if(url.pathname===location.pathname&&url.searchParams.has('view')){e.preventDefault();go(url.searchParams.get('view'));}});
+  $('wechatAction').onclick=()=>confirm('交换微信','向成都小满发送交换微信邀请，对方可在聊天中回复微信号。','发送邀请',()=>{
+    if(view!=='broker')return;
+    const data=storageAvailable?read():state;
+    data.messages.push({id:crypto.randomUUID(),role:'broker',text:'您好，方便交换微信吗？您可以在聊天中回复微信号。',at:Date.now()});
+    save(data);$('timeline').scrollTop=$('timeline').scrollHeight;toast('交换微信邀请已发送');
+  });
+  $('phoneAction').onclick=requestCall;$('noticeBanner').onclick=()=>go('notifications');
+  $('messageInput').oninput=()=>$('sendButton').disabled=!$('messageInput').value.trim();
+  $('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.isComposing)e.preventDefault();});
+  $('messageForm').onsubmit=e=>{e.preventDefault();if(!['broker','user'].includes(view))return;const text=$('messageInput').value.trim();if(!text)return;const data=storageAvailable?read():state;data.messages.push({id:crypto.randomUUID(),role:view,text:text.slice(0,500),at:Date.now()});$('messageInput').value='';save(data);$('timeline').scrollTop=$('timeline').scrollHeight;};
+  $('quickToggle').onclick=()=>{const open=$('quickList').hidden;$('quickList').hidden=!open;$('quickToggle').setAttribute('aria-expanded',String(open));};
+  $('moreButton').onclick=()=>{$('moreText').textContent=view==='broker'?'您可以在上方申请电话沟通。用户同意后，即可通过虚拟电话联系对方。':'经纪人发起电话申请后，您可在会话或通知页面选择同意或拒绝，也可继续发送文字消息。';$('moreDialog').showModal();};
+  $('closeMore').onclick=()=>$('moreDialog').close();$('endCall').onclick=()=>{$('callDialog').close();toast('演示通话已结束');};
+  $('resetDemo').onclick=()=>confirm('重置演示？','将清空此独立原型的消息和电话申请，恢复初始状态。','重置',()=>{save(initial());toast('已恢复初始状态');});
+  $('cancelConfirm').onclick=()=>$('confirmDialog').close();$('acceptConfirm').onclick=()=>{const action=confirmAction;$('confirmDialog').close();if(action)action();};$('confirmDialog').addEventListener('close',()=>confirmAction=null);
+  addEventListener('popstate',()=>go(new URLSearchParams(location.search).get('view'),false));
+  addEventListener('storage',e=>{if(e.key===key||e.key===null){memory=null;state=read();render();if(latest()?.status!=='accepted')$('callDialog').close();}});
+  go(new URLSearchParams(location.search).get('view'),false);
+})();
+</script>
+</body>
+</html>
