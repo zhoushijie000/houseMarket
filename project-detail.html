@@ -2966,6 +2966,18 @@
       opacity: 0.45;
       cursor: not-allowed;
     }
+
+    body.is-advisor-list > .page { display: none; }
+    .advisor-list-page { width: 100%; max-width: 375px; min-height: 100vh; padding-bottom: calc(24px + var(--safe-bottom)); }
+    .advisor-list-page .topbar { position: sticky; top: 0; z-index: 2; }
+    .advisor-list-back { min-width: 44px; min-height: 44px; font-size: 28px; }
+    .advisor-list-content { padding: 16px; }
+    .advisor-list-grid { display: grid; gap: 12px; }
+    .advisor-list-grid .advisor-card { grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 12px; row-gap: 6px; padding: 16px 12px; text-align: left; justify-items: start; }
+    .advisor-list-grid .advisor-avatar { grid-row: 1 / 3; }
+    .advisor-list-grid .advisor-card strong { grid-column: 2; align-self: end; font-size: 16px; }
+    .advisor-list-grid .advisor-card small { grid-column: 2; align-self: start; font-size: 12px; }
+    .advisor-list-grid .advisor-card em { grid-column: 3; grid-row: 1 / 3; align-self: center; padding: 8px 10px; font-size: 12px; }
   </style>
   <link rel="stylesheet" href="./assets/follow-notice.css">
 </head>
@@ -3202,33 +3214,9 @@
     <section class="section" id="advisors">
       <div class="section-head">
         <h2 class="section-title">置业顾问</h2>
-        <button class="advisor-more" id="toggleAdvisorsButton" type="button" aria-expanded="false">查看更多 〉</button>
+        <a class="advisor-more" id="moreAdvisorsLink" href="#advisor-list">更多 〉</a>
       </div>
       <div class="advisor-grid" id="advisorGrid">
-        <button class="advisor-card" type="button" data-advisor-index="0">
-          <span class="advisor-avatar"><img src="./assets/advisor-avatar.png" alt="李晓雨头像"><i class="advisor-card__online"></i></span>
-          <strong>李晓雨</strong><small>高级置业顾问</small><em>在线咨询</em>
-        </button>
-        <button class="advisor-card" type="button" data-advisor-index="1">
-          <span class="advisor-avatar advisor-avatar--blue">王<i class="advisor-card__online"></i></span>
-          <strong>王晨</strong><small>资深置业顾问</small><em>在线咨询</em>
-        </button>
-        <button class="advisor-card" type="button" data-advisor-index="2">
-          <span class="advisor-avatar advisor-avatar--green">陈<i class="advisor-card__online"></i></span>
-          <strong>陈思雨</strong><small>置业顾问</small><em>在线咨询</em>
-        </button>
-        <button class="advisor-card" type="button" data-advisor-index="3" data-advisor-extra hidden>
-          <span class="advisor-avatar advisor-avatar--purple">刘<i class="advisor-card__online"></i></span>
-          <strong>刘凡</strong><small>置业顾问</small><em>在线咨询</em>
-        </button>
-        <button class="advisor-card" type="button" data-advisor-index="4" data-advisor-extra hidden>
-          <span class="advisor-avatar advisor-avatar--gold">张<i class="advisor-card__online"></i></span>
-          <strong>张晓峰</strong><small>高级置业顾问</small><em>在线咨询</em>
-        </button>
-        <button class="advisor-card" type="button" data-advisor-index="5" data-advisor-extra hidden>
-          <span class="advisor-avatar advisor-avatar--slate">周<i class="advisor-card__online"></i></span>
-          <strong>周宁</strong><small>置业顾问</small><em>在线咨询</em>
-        </button>
       </div>
     </section>
 
@@ -3262,6 +3250,18 @@
       </div>
     </footer>
   </main>
+
+  <section class="advisor-list-page" id="advisorListPage" aria-labelledby="advisorListTitle" hidden>
+    <header class="topbar">
+      <button class="advisor-list-back" id="advisorListBack" type="button" aria-label="返回楼盘详情">‹</button>
+      <h1 id="advisorListTitle" tabindex="-1">置业顾问列表</h1>
+      <span aria-hidden="true"></span>
+    </header>
+    <div class="advisor-list-content">
+      <div class="advisor-list-grid" id="advisorListGrid"></div>
+    </div>
+  </section>
+
 
   <section class="location-sheet" id="locationSheet" hidden aria-label="楼盘与售楼部位置地图">
     <div class="statusbar">
@@ -3528,9 +3528,45 @@
     ];
     const advisorSheet = document.getElementById("advisorSheet");
     const advisorSheetTip = document.getElementById("advisorSheetTip");
-    const toggleAdvisorsButton = document.getElementById("toggleAdvisorsButton");
     let currentAdvisorIndex = 0;
-    let advisorsExpanded = false;
+    const advisorAvatarColors = ["", "blue", "green", "purple", "gold", "slate"];
+    function renderAdvisorCard(profile, index) {
+      const color = advisorAvatarColors[index];
+      return `<button class="advisor-card" type="button" data-advisor-index="${index}">
+        <span class="advisor-avatar${color ? ` advisor-avatar--${color}` : ""}">${index === 0 ? `<img src="./assets/advisor-avatar.png" alt="${profile.name}头像">` : profile.initial}<i class="advisor-card__online" aria-label="在线"></i></span>
+        <strong>${profile.name}</strong><small>${profile.role}</small><em>在线咨询</em>
+      </button>`;
+    }
+    document.getElementById("advisorGrid").innerHTML = advisorProfiles.slice(0, 3).map(renderAdvisorCard).join("");
+    document.getElementById("advisorListGrid").innerHTML = advisorProfiles.map(renderAdvisorCard).join("");
+    let advisorListEntered = false;
+    let advisorDetailScroll = 0;
+    let projectDetailTitle = document.title;
+    function syncAdvisorListRoute() {
+      const open = location.hash === "#advisor-list";
+      const wasOpen = document.body.classList.contains("is-advisor-list");
+      if (open && !wasOpen) advisorDetailScroll = window.scrollY;
+      document.body.classList.toggle("is-advisor-list", open);
+      document.getElementById("advisorListPage").hidden = !open;
+      document.title = open ? "置业顾问列表" : projectDetailTitle;
+      if (open) {
+        window.scrollTo(0, 0);
+        document.getElementById("advisorListTitle").focus({ preventScroll: true });
+      } else if (wasOpen) {
+        window.scrollTo(0, advisorDetailScroll);
+        document.getElementById("moreAdvisorsLink").focus({ preventScroll: true });
+      }
+    }
+    document.getElementById("moreAdvisorsLink").addEventListener("click", () => { advisorListEntered = true; });
+    document.getElementById("advisorListBack").addEventListener("click", () => {
+      if (advisorListEntered) history.back();
+      else location.hash = "advisors";
+    });
+    document.getElementById("advisorListGrid").addEventListener("click", (event) => {
+      const card = event.target.closest("[data-advisor-index]");
+      if (card) contactAdvisor(Number(card.dataset.advisorIndex));
+    });
+    window.addEventListener("hashchange", syncAdvisorListRoute);
 
     // 原型：王晨模拟未注册；advisorRegistered=0 可演示弹窗在线沟通的未注册场景。
     function contactAdvisor(index) {
@@ -4158,12 +4194,6 @@
 
     document.getElementById("openRoomButton").addEventListener("click", openRoomSheet);
     document.getElementById("openQrButtonBottom").addEventListener("click", openQrSheet);
-    toggleAdvisorsButton.addEventListener("click", () => {
-      advisorsExpanded = !advisorsExpanded;
-      document.querySelectorAll("[data-advisor-extra]").forEach((card) => { card.hidden = !advisorsExpanded; });
-      toggleAdvisorsButton.textContent = advisorsExpanded ? "收起 ︿" : "查看更多 〉";
-      toggleAdvisorsButton.setAttribute("aria-expanded", String(advisorsExpanded));
-    });
     document.getElementById("advisorGrid").addEventListener("click", (event) => {
       const card = event.target.closest("[data-advisor-index]");
       if (card) contactAdvisor(Number(card.dataset.advisorIndex));
@@ -4201,6 +4231,7 @@
       }
       if (!advisorSheet.hidden) closeAdvisorSheet();
     });
+    syncAdvisorListRoute();
   </script>
 </body>
 </html>
